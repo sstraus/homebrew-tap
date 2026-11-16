@@ -1,6 +1,6 @@
 cask "tuicommander" do
-  version "2.0.0"
-  sha256 "d54d8c606e44167f45904ade16115256fbc952dd99a123a181dc068c1a4c36f0"
+  version "2.1.1"
+  sha256 "9a0bca9224f3d958ee4085a36e21ca17878d07f3cd1b2c7e9a2cab8c13f7ed34"
 
   url "https://github.com/sstraus/tuicommander/releases/download/v#{version}/TUICommander_aarch64.app.tar.gz"
   name "TUICommander"

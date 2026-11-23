@@ -1,26 +1,26 @@
 class Mdkb < Formula
   desc "Local knowledge base with hybrid search for AI coding assistants"
   homepage "https://github.com/sstraus/mdkb"
-  version "3.16.0"
+  version "4.0.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/sstraus/mdkb/releases/download/v#{version}/mdkb-macos-arm64"
-      sha256 "b019829793f9e911a53aff5a36c04c3c2a921d3153be243140a97ade9412946d"
+      sha256 "f83978ac8ebefd7fd31ff9b8af74ec4d7dc268b9143c9869fef0c05260fe4531"
     else
       url "https://github.com/sstraus/mdkb/releases/download/v#{version}/mdkb-macos-x64"
-      sha256 "068e1836defe047cbf443076b541950bc7dd263e5259eb3366d489c8c7f5f13f"
+      sha256 "57b117a81c6fda12b17fb14e48b56f5ded2ffb06704871ca9a3a01e780142f7f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/sstraus/mdkb/releases/download/v#{version}/mdkb-linux-arm64"
-      sha256 "dff3399c7ccc5381f2306a24b779861a081a41a86da6be6adef1c3d8ab93273a"
+      sha256 "415e49894643bb7e5980b7b5d040139a0384b6faaab30efb24ce2be7b938f841"
     else
       url "https://github.com/sstraus/mdkb/releases/download/v#{version}/mdkb-linux-x64"
-      sha256 "6a6b58a174999373fd265c275b95b0b97154d82a9f268406fc8b2e26cf1c831d"
+      sha256 "49ce51e5a86df4527510363779d1b81a0b6fbcceb5e20e091b5d12e48df1c0b8"
     end
   end
 

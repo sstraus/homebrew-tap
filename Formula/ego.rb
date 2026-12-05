@@ -1,28 +1,28 @@
 class Ego < Formula
   desc "Provider-agnostic coding agent harness"
   homepage "https://github.com/sstraus/ego"
-  version "0.4.3"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/sstraus/ego/releases/download/v#{version}/ego-aarch64-apple-darwin.tar.gz"
-      sha256 "8b6b84e0f5fc8b9ae05733104ae902edbcb736bfdf7aff2ce377c2982d0f408b"
+      sha256 "f8bad098d5658d61de1b2c4faad72cad4c6f1600b83f1c835786ff4ae0897676"
     end
     on_intel do
       url "https://github.com/sstraus/ego/releases/download/v#{version}/ego-x86_64-apple-darwin.tar.gz"
-      sha256 "15143b93402c1f5999ffd136c49db796fe14d879e4f519b1ea3f719df0da77dd"
+      sha256 "e68ea7a4e7f9dcfc9830bc6383b2832fb499089c6310a71b79e6b8827f06ab1e"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/sstraus/ego/releases/download/v#{version}/ego-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "3577083c2b2c2866558d1c2b9fc2618b47afa92448764360ce9e147a394852c0"
+      sha256 "d417d7338b360a9526584e80981fe394d5c0c5dc665506fe882e7c82ca8d0db8"
     end
     on_intel do
       url "https://github.com/sstraus/ego/releases/download/v#{version}/ego-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a0ae0e76781fe613956b0384529bfbc68486f3f0f649f9dc0840cb21ed541708"
+      sha256 "1c85a2c89eaaa5f925232f7f97f15bf004c3a46d0f80fc68507d36022209aacc"
     end
   end
 

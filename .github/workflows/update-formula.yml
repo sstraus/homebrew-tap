@@ -44,17 +44,12 @@ jobs:
 
             ego)
               FORMULA="Formula/ego.rb"
-              # Match the tarball assets used by the generated release formula.
-              for asset in ego-aarch64-apple-darwin.tar.gz ego-x86_64-apple-darwin.tar.gz ego-aarch64-unknown-linux-gnu.tar.gz ego-x86_64-unknown-linux-gnu.tar.gz; do
-                URL="https://github.com/sstraus/ego/releases/download/v${VER}/${asset}"
-                SHA=$(curl -sfL "$URL" | shasum -a 256 | cut -d' ' -f1)
-                # Update sha256 on the line following the URL line for this asset
-                sed -i '' "/${asset}/{ n; s/sha256 \"[a-f0-9]*\"/sha256 \"${SHA}\"/; }" "$FORMULA"
-              done
-              # Update version
-              sed -i '' "s/^  version \".*\"/  version \"${VER}\"/" "$FORMULA"
-              # Update hardcoded version in URLs to use interpolation
-              sed -i '' "s|/releases/download/v[^/]*|/releases/download/v#{version}|g" "$FORMULA"
+              # The release owns the complete formula, including license and caveats.
+              directory=$(mktemp -d)
+              trap 'rm -f "$directory/ego.rb"; rmdir "$directory"' EXIT
+              gh release download "v${VER}" --repo sstraus/ego \
+                --pattern ego.rb --dir "$directory"
+              mv "$directory/ego.rb" "$FORMULA"
               ;;
 
             embargo)
